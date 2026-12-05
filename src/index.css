@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Ayush Travels design tokens — the only five brand colours.
+   Use them through Tailwind (bg-emerald, text-lime, border-amber/30 …)
+   or as CSS variables (var(--color-emerald)).
+------------------------------------------------------------------- */
+@theme {
+  /* Drop Tailwind's default palette so only brand colours can be used. */
+  --color-*: initial;
+  --color-emerald: #252019;
+  --color-ivory: #f7f2ea;
+  --color-lime: #d4b06a;
+  --color-amber: #c17a45;
+  --color-white: #ffffff;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 18px 50px -20px rgb(37 32 25 / 0.32);
+  --shadow-lift: 0 30px 70px -25px rgb(37 32 25 / 0.48);
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-emerald antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-lime); color: var(--color-emerald); }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-amber uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-amber;
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+  .glass-dark {
+    background: rgb(37 32 25 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .field {
+    @apply w-full rounded-xl border border-emerald/15 bg-white px-4 py-3 text-base text-emerald placeholder:text-emerald/40 transition outline-none focus:border-emerald focus:ring-4 focus:ring-lime/60;
+  }
+  /* Compact field used in the Plan Your Trip pop-up. */
+  .field-sm {
+    @apply rounded-lg px-3.5 py-2.5 text-[15px];
+  }
+  .field[aria-invalid="true"] {
+    @apply border-amber ring-2 ring-amber/30;
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* ---------- Site-wide motion & colour treatments ---------- */
+
+  /* Gradient accent text: lime→amber on dark, amber→emerald on light. */
+  .text-gradient-light {
+    background: linear-gradient(100deg, var(--color-lime) 10%, var(--color-amber) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
+  }
+  .text-gradient-dark {
+    background: linear-gradient(100deg, var(--color-amber) 5%, var(--color-emerald) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
+  }
+
+  /* Light sweep across a card or button on hover. Parent needs `group`/hover. */
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 40%;
+    transform: skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .shine:hover::after {
+    animation: shine-sweep 0.9s ease;
+  }
+
+  /* Constant gentle sheen on primary buttons. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -50%;
+    width: 30%;
+    transform: skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    animation: shine-sweep 3.6s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  /* Dot pattern overlay for dark and light sections. */
+  .bg-dots-light { background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+  .bg-dots-dark { background-image: radial-gradient(rgb(37 32 25 / 0.08) 1px, transparent 1px); background-size: 22px 22px; }
+
+  /* Rich charcoal gradient used on dark sections instead of a flat fill. */
+  .bg-emerald-rich {
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(212 176 106 / 0.14), transparent 55%),
+      radial-gradient(90% 70% at 0% 100%, rgb(193 122 69 / 0.16), transparent 60%),
+      var(--color-emerald);
+  }
+
+  .animate-drift { animation: drift 18s ease-in-out infinite; }
+  .animate-drift-slow { animation: drift 24s ease-in-out infinite reverse; }
+  .animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
+  .animate-marquee { animation: marquee 40s linear infinite; }
+  .animate-marquee:hover { animation-play-state: paused; }
+}
+
+@keyframes shine-sweep {
+  0% { left: -60%; opacity: 0; }
+  20% { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(40px, 30px, 0) scale(1.08); }
+  66% { transform: translate3d(-30px, 20px, 0) scale(0.95); }
+}
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

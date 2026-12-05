@@ -1,0 +1,29 @@
+{
+  "name": "ayush-travels",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ayush Travels, Kothrud Pune — travel agency website by OrisunSoft",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/sitemap.mjs && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "server": "node server/index.js"
+  },
+  "dependencies": {
+    "framer-motion": "^14.6.0",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.91.0",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^6.4.5"
+  }
+}

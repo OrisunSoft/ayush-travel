@@ -1,0 +1,18 @@
+{
+  "name": "ayush-travels-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Enquiry API for the Ayush Travels website (emails enquiries, keeps a local log, can also serve the built site)",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.2.1"
+  }
+}
