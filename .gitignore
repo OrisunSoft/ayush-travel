@@ -9,3 +9,6 @@ server/data/*.jsonl
 
 # Build zips for Hostinger upload (generated from dist)
 *.zip
+
+# Local Claude Code settings
+.claude/
